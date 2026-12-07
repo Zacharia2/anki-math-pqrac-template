@@ -1,6 +1,8 @@
 # anki-math-qra-template
 一个响应式的 Anki 模板，适用于 前提-问题-关系-答案-约束 卡片。在手机上自动缩放长 MathJax 公式。
 
+![背面效果展示](screenshots/back.png)
+
 ## 📋 字段说明 (Fields)
 
 本模板专为理科推导、逻辑判断类知识设计，包含以下 5 个核心字段：
