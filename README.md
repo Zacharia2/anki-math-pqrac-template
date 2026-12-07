@@ -1,7 +1,9 @@
 # anki-math-qra-template
 一个响应式的 Anki 模板，适用于 前提-问题-关系-答案-约束 卡片。在手机上自动缩放长 MathJax 公式。
 
-![背面效果展示](screenshots/back.png)
+| <img src="screenshots/front.png" height="350" alt="正面截图" /> | <img src="screenshots/back.png" height="350" alt="背面截图" /> |
+| :---: | :---: |
+| **正面 (Front)** | **背面 (Back)** |
 
 ## 📋 字段说明 (Fields)
 
