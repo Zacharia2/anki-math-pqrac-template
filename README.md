@@ -1,4 +1,4 @@
-# Anki Responsive Math Template (Anki 响应式数学公式模板)
+# Anki PQRAC Math Template (Anki 前提-问题-关系-答案-约束 数学公式模板)
 
 ![GitHub release](https://img.shields.io/badge/Anki-2.1.x-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
