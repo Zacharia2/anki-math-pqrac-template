@@ -1,0 +1,52 @@
+<div class="card-container">
+    {{#前提}}<div class="premise">{{前提}}</div>{{/前提}}
+    <div class="main-row">
+        <span class="question">{{问题}}</span>
+        <span class="relation">{{关系}}</span>
+        {{#答案}}<span class="answer">[…]</span>{{/答案}}
+    </div>
+    {{#约束}}<div class="condition">{{约束}}</div>{{/约束}}
+</div>
+
+<style>
+    .answer {
+        font-size: 50px;
+        border: var(--front-border);
+        font-weight: 400;
+        font-family: 'Cambria Math', serif;
+        line-height: 1;
+    }
+</style>
+
+<script>
+$(document).ready(function () {
+    // 1. 处理关系符号中文
+    const rel = document.querySelector('.relation');
+    if (rel && /[\u4e00-\u9fa5]/.test(rel.textContent.trim())) {
+        rel.style.fontSize = '32px';
+    }
+
+    // 2. 公式智能缩放
+    function autoScaleMath() {
+        const maxW = window.innerWidth * 0.82;
+        $('.question, .answer').find('mjx-container').each(function () {
+            var $m = $(this);
+            $m.css('zoom', '1'); // 重置以测量真实宽度
+            var realW = $m[0].getBoundingClientRect().width || $m[0].scrollWidth;
+            
+            if (realW > maxW) {
+                $m.css('zoom', maxW / realW);
+            }
+        });
+    }
+
+    // 轮询确保渲染完成
+    let frames = 0;
+    function loop() {
+        autoScaleMath();
+        if (++frames < 60) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    setTimeout(autoScaleMath, 500); // 兜底
+});
+</script>
