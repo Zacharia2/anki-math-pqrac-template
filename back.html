@@ -1,0 +1,46 @@
+<div class="card-container">
+    {{#前提}}<div class="premise">{{前提}}</div>{{/前提}}
+    <div class="main-row">
+        <span class="question">{{问题}}</span>
+        <span class="relation">{{关系}}</span>
+        <span class="answer">{{答案}}</span>
+    </div>
+    {{#约束}}<div class="condition">{{约束}}</div>{{/约束}}
+</div>
+
+<style>
+    .answer {
+        font-size: 32px;
+        border: var(--back-border);
+    }
+</style>
+
+<script>
+$(document).ready(function () {
+    const rel = document.querySelector('.relation');
+    if (rel && /[\u4e00-\u9fa5]/.test(rel.textContent.trim())) {
+        rel.style.fontSize = '32px';
+    }
+
+    function autoScaleMath() {
+        const maxW = window.innerWidth * 0.82;
+        $('.question, .answer').find('mjx-container').each(function () {
+            var $m = $(this);
+            $m.css('zoom', '1');
+            var realW = $m[0].getBoundingClientRect().width || $m[0].scrollWidth;
+            
+            if (realW > maxW) {
+                $m.css('zoom', maxW / realW);
+            }
+        });
+    }
+
+    let frames = 0;
+    function loop() {
+        autoScaleMath();
+        if (++frames < 60) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    setTimeout(autoScaleMath, 500);
+});
+</script>
